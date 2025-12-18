@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Expense Tracker — Test Harness</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .row { display:flex; gap:16px; align-items:center; margin-bottom:12px }
+    .card { border:1px solid #ddd; padding:12px; border-radius:6px }
+    #log { white-space:pre-wrap; background:#111; color:#0f0; padding:8px; height:140px; overflow:auto }
+    .btn { padding:6px 10px; border-radius:4px; border:1px solid #ccc; cursor:pointer }
+  </style>
+</head>
+<body>
+  <h1>Expense Tracker — Test Harness</h1>
+
+  <section class="card">
+    <h2>Summary</h2>
+    <div class="row">
+      <div>Total Allowance: <strong id="total-allowance">₹0.00</strong></div>
+      <div>Total Spent: <strong id="total-spent">₹0.00</strong></div>
+      <div>Remaining: <strong id="remaining-balance">₹0.00</strong></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Allowance</h2>
+    <div class="row">
+      <input id="monthly-allowance" type="number" placeholder="Monthly allowance" />
+      <button id="set-allowance-btn" class="btn">Set allowance</button>
+      <button id="clear-all-btn" class="btn">Clear all</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Add Expense</h2>
+    <form id="expense-form">
+      <div class="row">
+        <input id="expense-amount" type="number" placeholder="Amount" required />
+        <select id="expense-category">
+          <option value="Food">Food</option>
+          <option value="Bills">Bills</option>
+          <option value="Travel">Travel</option>
+          <option value="Subscriptions">Subscriptions</option>
+          <option value="Entertainment">Entertainment</option>
+          <option value="Others">Others</option>
+        </select>
+        <input id="expense-date" type="date" />
+        <input id="expense-description" type="text" placeholder="Description" />
+        <button type="submit" class="btn">Add</button>
+      </div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Charts & List</h2>
+    <div class="row">
+      <div id="category-chart" style="width:45%; min-height:120px; border:1px dashed #ccc; padding:8px"></div>
+      <div id="pie-chart" style="width:45%; min-height:120px; border:1px dashed #ccc; padding:8px"></div>
+    </div>
+    <div id="chart-legend" class="row" style="margin-top:8px"></div>
+    <div style="margin-top:12px">
+      <label>Filter: <select id="filter-category"><option value="all">All</option><option>Food</option><option>Bills</option><option>Travel</option><option>Subscriptions</option><option>Entertainment</option><option>Others</option></select></label>
+    </div>
+    <div id="expense-list" style="margin-top:12px"></div>
+  </section>
+
+  <section class="card">
+    <h2>Dev Tools</h2>
+    <div class="row">
+      <button id="run-tests" class="btn">Run automated tests</button>
+      <button id="dump-state" class="btn">Dump state to log</button>
+    </div>
+    <div id="log"></div>
+  </section>
+
+  <div id="toast" style="position:fixed;right:12px;bottom:12px;padding:8px 12px;border-radius:6px;background:#333;color:#fff;opacity:0;transition:opacity .2s">toast</div>
+
+  <script src="script.js"></script>
+  <script>
+    // Small helpers for the test harness
+    function log(s) {
+      const l = document.getElementById('log')
+      l.textContent += s + '\n'
+      l.scrollTop = l.scrollHeight
+      console.log(s)
+    }
+
+    document.getElementById('run-tests').addEventListener('click', async () => {
+      log('Starting automated test sequence...')
+
+      // Clear everything first
+      if (confirm('Run tests will clear current data. Proceed?')) {
+        document.getElementById('clear-all-btn').click()
+        await new Promise(r => setTimeout(r, 250))
+
+        // Set allowance
+        document.getElementById('monthly-allowance').value = 50000
+        document.getElementById('set-allowance-btn').click()
+        log('Set monthly allowance to 50000')
+
+        // Add expenses
+        const addExpense = (amt, cat, desc) => {
+          document.getElementById('expense-amount').value = amt
+          document.getElementById('expense-category').value = cat
+          document.getElementById('expense-date').valueAsDate = new Date()
+          document.getElementById('expense-description').value = desc
+          document.getElementById('expense-form').dispatchEvent(new Event('submit', { cancelable: true }))
+        }
+
+        addExpense(1200, 'Food', 'Groceries')
+        log('Added expense Groceries 1200')
+        addExpense(2000, 'Bills', 'Electricity')
+        log('Added expense Electricity 2000')
+
+        await new Promise(r => setTimeout(r, 250))
+
+        // Dump state
+        document.getElementById('dump-state').click()
+
+        // Delete first expense via UI
+        const delBtn = document.querySelector('.delete-btn')
+        if (delBtn) {
+          delBtn.click()
+          log('Clicked delete on first expense')
+        }
+
+        await new Promise(r => setTimeout(r, 250))
+
+        // Final dump
+        document.getElementById('dump-state').click()
+        log('Automated test sequence completed')
+      }
+    })
+
+    document.getElementById('dump-state').addEventListener('click', () => {
+      log('--- DUMP STATE ---')
+      try {
+        log('expenses: ' + JSON.stringify(JSON.parse(localStorage.getItem('expenses') || '[]'), null, 2))
+      } catch(e) { log('Failed to parse expenses') }
+      log('monthlyAllowance: ' + (localStorage.getItem('monthlyAllowance') || 'null'))
+      log('------------------')
+    })
+
+    // Expose a quick function on window for manual checks
+    window._testHelpers = {
+      dumpState: () => document.getElementById('dump-state').click(),
+      setAllowance: (v) => { document.getElementById('monthly-allowance').value = v; document.getElementById('set-allowance-btn').click() }
+    }
+  </script>
+</body>
+</html>

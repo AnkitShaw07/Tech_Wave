@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>studentfinances.ai | Smart Money Tracker</title>
+    <link rel="stylesheet" href="landing.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Sticky Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container container">
+            <a href="#" class="nav-logo">
+                <i class="fas fa-wallet"></i>
+                <span>studentfinances.ai</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#features" class="nav-link">Features</a></li>
+                <li><a href="#how-it-works" class="nav-link">How it Works</a></li>
+                <li><a href="login.html" class="nav-link" style="font-weight: 600;">Log In</a></li>
+                <li><a href="login.html" class="btn btn-primary">Get Started</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-bg-glow"></div>
+        <div class="container hero-content">
+            <div class="hero-text fade-in">
+                <h1>Stop Stressing About <br> <span class="highlight">Your Student Allowance.</span></h1>
+                <p class="hero-sub">The simplest way for students to track expenses, stick to a budget, and actually
+                    save money for the things that matter.</p>
+                <div class="hero-actions">
+                    <a href="login.html" class="btn btn-primary">Get Started Free</a>
+                    <a href="#how-it-works" class="btn btn-secondary"><i class="fas fa-play-circle"></i> See How It
+                        Works</a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper fade-in">
+                <!-- Using the generated dashboard mockup -->
+                <img src="dashboard_mockup.png" alt="App Dashboard Mockup" class="hero-mockup">
+            </div>
+        </div>
+    </section>
+
+    <!-- Value Proposition (YNAB Style) -->
+    <section id="features" class="section-padding value-prop">
+        <div class="container text-center">
+            <h2 class="fade-in">Everything You Need to Take Control</h2>
+            <p class="fade-in" style="max-width: 600px; margin: 0 auto;">No complicated spreadsheets. Just a clean,
+                smart way to manage your monthly allowance.</p>
+
+            <div class="value-grid">
+                <div class="value-card fade-in">
+                    <div class="value-icon"><i class="fas fa-receipt"></i></div>
+                    <h3>Track Every Expense</h3>
+                    <p>Log your coffee, books, and travel in seconds. Categorize them automatically so you know exactly
+                        where your money went.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon"><i class="fas fa-chart-pie"></i></div>
+                    <h3>Visual Clarity</h3>
+                    <p>Understanding your finances shouldn't require a math degree. Our beautiful charts make it
+                        effortless to see your spending habits.</p>
+                </div>
+                <div class="value-card fade-in">
+                    <div class="value-icon"><i class="fas fa-peace"></i></div>
+                    <h3>Stress-Free Control</h3>
+                    <p>Set a monthly limit and get friendly alerts before you run out. Stop wondering if you can afford
+                        that weekend trip.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works (Storytelling) -->
+    <section id="how-it-works" class="section-padding how-it-works">
+        <div class="container">
+            <div class="text-center fade-in">
+                <h2>From Broke to Budget Boss</h2>
+                <p>Four simple steps to mastering your student finances.</p>
+            </div>
+
+            <div class="hiw-grid">
+                <div class="hiw-step fade-in">
+                    <div class="step-num">1</div>
+                    <h3>Sign Up</h3>
+                    <p>Create your free account in seconds. No credit card required.</p>
+                </div>
+                <div class="hiw-step fade-in">
+                    <div class="step-num">2</div>
+                    <h3>Add Allowance</h3>
+                    <p>Tell us your monthly budget so we can help you stick to it.</p>
+                </div>
+                <div class="hiw-step fade-in">
+                    <div class="step-num">3</div>
+                    <h3>Track Daily</h3>
+                    <p>Quickly add expenses on the go from your phone or laptop.</p>
+                </div>
+                <div class="hiw-step fade-in">
+                    <div class="step-num">4</div>
+                    <h3>Save Smarter</h3>
+                    <p>Review your history and find ways to save for future goals.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Insights Section (New) -->
+    <section class="smart-insights">
+        <div class="container insights-container">
+            <div class="insights-text fade-in">
+                <h2>Your Personal AI Finance Assistant</h2>
+                <p>We don't just show you numbers. We tell you what they mean. Get smart notifications that help you
+                    change your habits.</p>
+                <div style="display: flex; gap: 1rem; flex-direction: column;">
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--secondary-light); font-size: 1.25rem;"></i>
+                        <span style="color: white; font-size: 1.1rem;">"You've spent 80% on Food this month."</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem; align-items: center;">
+                        <i class="fas fa-check-circle" style="color: var(--secondary-light); font-size: 1.25rem;"></i>
+                        <span style="color: white; font-size: 1.1rem;">"You're on track to save ₹2,000!"</span>
+                    </div>
+                </div>
+            </div>
+            <div class="insights-visual fade-in">
+                <!-- Floating Cards Animation -->
+                <div class="insight-card card-1">
+                    <i class="fas fa-utensils insight-icon"></i>
+                    <h4>Food Spending Alert</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #e2e8f0;">Eating out has consumed 35% of your budget
+                        this week.</p>
+                </div>
+                <div class="insight-card card-2">
+                    <i class="fas fa-bell insight-icon" style="color: #60a5fa;"></i>
+                    <h4>Subscription Due</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #e2e8f0;">Netflix renewal is coming up tomorrow. Keep
+                        ₹649.</p>
+                </div>
+                <div class="insight-card card-3">
+                    <i class="fas fa-piggy-bank insight-icon"></i>
+                    <h4>Great Job!</h4>
+                    <p style="margin: 0; font-size: 0.9rem; color: #e2e8f0;">You stayed under budget for 3 days in a
+                        row.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Preview -->
+    <section class="section-padding preview-section">
+        <div class="container">
+            <h2 class="fade-in">What You'll See After Login</h2>
+            <p class="fade-in">A powerful, intuitive dashboard built for clarity.</p>
+
+            <div class="preview-mockup fade-in">
+                <img src="dashboard_mockup.png" alt="Dashboard Interface">
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="fade-in">Stop Guessing Where Your Money Goes</h2>
+            <a href="login.html" class="btn btn-cta-big fade-in">Get Started for Free</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <ul class="footer-links">
+                <li><a href="#">About</a></li>
+                <li><a href="#">Features</a></li>
+                <li><a href="#">Security</a></li>
+                <li><a href="#">Contact</a></li>
+                <li><a href="#">Privacy</a></li>
+            </ul>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+            <p class="copyright">&copy; 2025 studentfinances.ai. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Animation Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+
+</html>
